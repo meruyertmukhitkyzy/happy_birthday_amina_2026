@@ -141,11 +141,11 @@ window.ALBUMS = [
     id: "юлиясавичева_есливсердцеживетлюбовь",
     title: "Юлия Савичева - Если в сердце живет любовь",
     subtitle: "10 / Если в сердце живет любовь",
-    cover: "assets/covers/оставайсятакойкакесть.jpg",
+    cover: "assets/covers/savicheva.jpg",
     tracks: [
       {
         title: "Оставайся сама собой",
-        src: "assets/audio/есливсердцеживетлюбовь.mp3"
+        src: "assets/audio/savicheva.mp3"
       },
     ]
   },
