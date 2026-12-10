@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport">
+    <meta content="#efd0c6" name="theme-color">
+    <meta content="A tiny birthday record room, made for Amina." name="description">
+    <title>Amina's Listening Room · 2026</title>
+    <!-- Website favicon -->
+    <link rel="icon" type="image/jpg" href="assets/icon.jpg">
+    <link href="style.css" rel="stylesheet">
+    <!-- Configuration and artwork must load before app.js. -->
+    <script defer="" src="personalize.js"></script>
+    <script defer="" src="albums.js"></script>
+    <script defer="" src="room-decor.js"></script>
+    <script defer="" src="app.js"></script>
+  </head>
+  <body>
+    <main aria-label="Amina's birthday listening room" class="room">
+      <!-- 01. BACKGROUND ROOM: wall art, sofa, carpet and gift -->
+      <div aria-label="Birthday lounge" class="back-room">
+        <div class="back-light"></div>
+        <div class="back-floor"></div>
+        <div class="baseboard"></div>
+        <div id="partyDecorAnchor"></div>
+        <div aria-hidden="true" class="sofa">
+          <div class="sofa-back"></div>
+          <div class="sofa-seat"></div>
+          <div class="sofa-arm left-arm"></div>
+          <div class="sofa-arm right-arm"></div>
+          <div class="pillow pillow-one"></div>
+          <div class="pillow pillow-two"></div>
+          <div class="sofa-leg leg-left"></div>
+          <div class="sofa-leg leg-right"></div>
+        </div>
+        <div aria-hidden="true" class="rug"></div>
+        <div aria-hidden="true" class="gift"><i></i></div>
+      </div>
+      <!-- 02. FOREGROUND WALL: the wall occupies roughly 80% of the screen -->
+      <div aria-hidden="true" class="front-wall">
+        <div class="wall-light"></div>
+        <div class="wall-grain"></div>
+      </div>
+      <!-- 03. CD COLLECTION: app.js builds the 12 mounts from albums.js -->
+      <div aria-label="CD collection" class="collection">
+        <div class="shelves" id="shelves"></div>
+      </div>
+      <!-- 04. DESK: wooden surface and personal keepsakes -->
+      <div aria-hidden="true" class="desk">
+        <div class="desk-top"></div>
+        <div class="desk-front"></div>
+        <div class="desk-leg"></div>
+      </div>
+      <!-- Set the permanent photo and birthday letter in personalize.js. -->
+      <div aria-label="Keepsakes on the desk" class="desk-decoration">
+
+      <!-- Photo upload input (used for temporary previews) -->
+      <input
+          type="file"
+          accept="image/*"
+          id="photoUpload"
+          hidden
+      >
+
+        <!-- Clickable photo frame -->
+        <button
+            type="button"
+            class="photo-frame"
+            id="photoFrame"
+            title="Click to enlarge the photo"
+            aria-haspopup="dialog"
+            aria-controls="photoModal"
+        >
+            <img
+                id="photoPreview"
+                alt="Amina and me"
+                hidden
+            >
+
+            <span class="photo-placeholder" id="photoPlaceholder">
+                <span class="photo-icon">♡</span>
+                <strong>OUR PHOTO</strong>
+                <small>Click to preview a picture</small>
+            </span>
+        </button>
+        <button aria-controls="letterModal" aria-haspopup="dialog" class="note-card" id="openLetter" type="button">
+<span>Амине,</span><strong>открой меня ♡</strong><small>BIRTHDAY LETTER INSIDE</small>
+</button>
+      </div>
+      <!-- 05. BOOMBOX: control IDs connect these buttons to app.js -->
+      <section aria-label="Interactive boombox" class="player-area">
+        <div class="boombox" id="boombox">
+          <div aria-hidden="true" class="handle"></div>
+          <div aria-hidden="true" class="antenna"></div>
+          <div class="body-shell">
+            <div aria-hidden="true" class="top-strip"><span>♥</span><span>STEREO SOUND SYSTEM</span><span>CD / DIGITAL AUDIO</span></div>
+            <div aria-hidden="true" class="speaker left-speaker">
+              <div class="speaker-inner">
+                <div class="speaker-cone"></div>
+              </div>
+              <div class="speaker-bolt b1"></div>
+              <div class="speaker-bolt b2"></div>
+              <div class="speaker-bolt b3"></div>
+              <div class="speaker-bolt b4"></div>
+            </div>
+            <div aria-hidden="true" class="speaker right-speaker">
+              <div class="speaker-inner">
+                <div class="speaker-cone"></div>
+              </div>
+              <div class="speaker-bolt b1"></div>
+              <div class="speaker-bolt b2"></div>
+              <div class="speaker-bolt b3"></div>
+              <div class="speaker-bolt b4"></div>
+            </div>
+            <!-- Center deck: LCD, CD tray, lid and transport buttons -->
+            <div class="deck">
+              <div aria-label="Player display" class="lcd">
+                <div class="lcd-top"><span id="lcdMode">NO DISC</span><span>CD <i id="playLight">●</i></span></div>
+                <div class="lcd-main">
+                  <span id="lcdTime">00:00</span>
+                  <div aria-hidden="true" class="equalizer"><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+                <div class="lcd-track" id="lcdTrack">INSERT DISC</div>
+              </div>
+              <div aria-label="CD tray" class="cd-well" id="tray" role="group">
+                <div class="well-ring"></div>
+                <div class="well-spindle"></div>
+                <span class="tray-label">DROP CD HERE</span>
+                <div class="tray-disc" id="trayDisc"></div>
+                <button aria-expanded="false" aria-label="CD lid, open" class="lid" id="lid" type="button"><span class="lid-glass"><span class="lid-disc" id="lidDisc"></span><span class="lid-reflection"></span></span><span class="lid-logo">compact disc <b>DIGITAL AUDIO</b></span><span class="lid-tab"></span></button>
+              </div>
+              <div aria-label="Playback controls" class="transport" role="group">
+                <button aria-label="Previous track" id="prev" title="Previous track" type="button">⏮</button>
+                <button aria-label="Play" class="play-button" id="play" title="Play or pause" type="button"><span id="playIcon">▶</span></button>
+                <button aria-label="Stop" id="stop" title="Stop" type="button">■</button>
+                <button aria-label="Next track" id="next" title="Next track" type="button">⏭</button>
+                <button aria-label="Open CD lid" class="eject" id="eject" title="Open or close lid" type="button">⏏<small>OPEN</small></button>
+              </div>
+            </div>
+            <div class="brand-mark">AMINA<span>-FM</span></div>
+            <div aria-label="25th birthday" class="age-sticker">25</div>
+            <div class="right-brand">HIGH FIDELITY<br/><span>STEREO</span></div>
+            <div aria-hidden="true" class="feet"><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="under-player">
+          <div class="volume-control">
+            <button aria-label="Mute" class="mute" id="mute" title="Mute" type="button">VOL</button>
+            <input aria-label="Volume" id="volume" max="100" min="0" type="range" value="65">
+            <span id="volumeText">65%</span>
+          </div>
+          <div class="repeat-control">
+            <button aria-pressed="false" id="repeat" title="Repeat current CD" type="button">↻ <span>REPEAT</span></button>
+          </div>
+        </div>
+      </section>
+      <!-- 06. HOW-TO: collapsible instructions and live player status -->
+      <aside aria-label="How to use the player" class="instructions">
+        <div class="instruction-top">
+          <span class="mini-label">A LITTLE HOW-TO</span>
+          <button aria-expanded="true" aria-label="Hide instructions" id="helpToggle" type="button">−</button>
+        </div>
+        <div id="helpBody">
+          <p><b>01</b> Press <strong>OPEN</strong> on the boombox.</p>
+          <p><b>02</b> Drag a CD into the tray (or tap it, then tap the tray).</p>
+          <p><b>03</b> Click the lid to close it, then press <strong>PLAY</strong>.</p>
+          <p><b>04</b> Open it again and return the disc to any shelf.</p>
+        </div>
+        <div aria-live="polite" class="status" id="status" role="status">Ready when you are, Amina. ♡</div>
+      </aside>
+      <!-- 07. SURPRISE: confetti particles are created by app.js -->
+      <div aria-hidden="true" class="confetti-burst" id="confettiBurst"></div>
+      <!-- 08. LETTER: personalize.js supplies the text; this defines its appearance. -->
+      <div class="letter-modal" hidden="" id="letterModal">
+        <div class="letter-backdrop" data-close-letter=""></div>
+        <section aria-labelledby="letterTitle" aria-modal="true" class="letter-sheet" role="dialog">
+          <button aria-label="Close birthday letter" class="letter-close" id="closeLetter" type="button">×</button>
+          <div class="letter-heading">
+            <span class="mini-label">НУ ПРЯМ МАЛЮСЕНЬКОЕ ПИСЬМО-ПОЗДРАВЛЕНЬИЦЕ</span>
+            <h2 id="letterTitle">For Amina ♡</h2>
+          </div>
+          <div class="letter-body">
+            <p>My dearest Amina,</p>
+            <p>This little listening room was made just for you. Every CD on the wall is a tiny doorway into a memory, a feeling, or a wish I wanted to leave here for your birthday.</p>
+            <p>I hope this year wraps around you gently, brings you beautiful music, soft joy, and moments that feel like they were meant especially for you.</p>
+            <p>And when you play the secret CD, imagine me right there celebrating with you.</p>
+            <p class="letter-signoff">Happy birthday, always. <br/><strong>With love ♡</strong></p>
+          </div>
+        </section>
+      </div>
+      <!-- 09. FOOTER and invisible helpers for dragging and playing sound -->
+      <div class="footer-note">АМИНА, С ДР ТЕБЯ <span>♡</span> 2026</div>
+      <div aria-hidden="true" class="drag-ghost" id="dragGhost"></div>
+      <audio id="audio" preload="metadata"></audio>
+    </main>
+
+    <!-- =========================================
+        PHOTO LIGHTBOX — enlarged desk photo
+        ========================================= -->
+
+    <dialog class="photo-modal"
+            id="photoModal"
+            aria-label="Enlarged photograph">
+
+        <!-- Close button -->
+        <button
+            type="button"
+            class="photo-close"
+            id="closePhoto"
+            aria-label="Close photo"
+        >
+            ×
+        </button>
+
+        <!-- Enlarged photograph -->
+        <img
+            id="enlargedPhoto"
+            alt="Amina and me"
+        >
+
+    </dialog>
+    <noscript>This listening room needs JavaScript to play the CDs.</noscript>
+  </body>
+</html>
