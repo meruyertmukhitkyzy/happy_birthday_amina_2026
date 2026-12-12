@@ -145,7 +145,7 @@ window.ALBUMS = [
     tracks: [
       {
         title: "Оставайся сама собой",
-        src: "assets/audio/savicheva.mp3"
+        src: "assets/audio/samasoboy.mp3"
       },
     ]
   },
